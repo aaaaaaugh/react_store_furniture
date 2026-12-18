@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import AddressMap from '../components/AddressMap';
 import { SITE } from '../data/site';
 import { useOrder } from '../context/OrderContext';
 import { usePageTitle } from '../hooks/usePageTitle';
@@ -62,6 +63,8 @@ export default function Contacts() {
                             </p>
                         </article>
                     </div>
+
+                    <AddressMap />
                 </div>
             </section>
 
