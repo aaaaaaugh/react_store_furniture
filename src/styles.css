@@ -1526,3 +1526,81 @@ img {
     }
 }
 
+
+/* ===============================
+   17. Навигация истории заказов
+   =============================== */
+
+.profile-history-button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    width: 100%;
+    padding: 19px;
+    margin: 5px 0 25px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    color: var(--color-text);
+    background: var(--color-surface);
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 0.2s ease,
+                background-color 0.2s ease,
+                transform 0.2s ease;
+}
+
+.profile-history-button:hover {
+    border-color: var(--color-primary);
+    background: var(--color-surface-accent);
+    transform: translateY(-2px);
+}
+
+.profile-history-button > span:first-child {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.profile-history-button strong {
+    font-size: 16px;
+}
+
+.profile-history-button small {
+    color: var(--color-muted);
+    font-size: 12px;
+}
+
+.profile-history-button__right {
+    flex-shrink: 0;
+    color: var(--color-primary);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.profile-back-button {
+    display: inline-flex;
+    align-items: center;
+    padding: 9px 14px;
+    margin-bottom: 18px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    color: var(--color-primary);
+    background: var(--color-surface);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.profile-back-button:hover {
+    background: var(--color-surface-accent);
+}
+
+.profile-orders-description {
+    margin-bottom: 20px;
+    color: var(--color-muted);
+    font-size: 14px;
+}
+
