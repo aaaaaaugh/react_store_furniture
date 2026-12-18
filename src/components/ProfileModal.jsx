@@ -1,5 +1,5 @@
 
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 
 const user = {
     firstName: 'Александр',
@@ -40,6 +40,8 @@ const orders = [
 ];
 
 export default function ProfileModal({ onClose }) {
+    const [activePage, setActivePage] = useState('profile');
+
     useEffect(() => {
         const handleKeyDown = (event) => {
             if (event.key === 'Escape') {
@@ -76,7 +78,11 @@ export default function ProfileModal({ onClose }) {
                         <p className="profile-modal__eyebrow">
                             ЛЁН &amp; ДУБ
                         </p>
-                        <h2 id="profile-title">Личный кабинет</h2>
+                        <h2 id="profile-title">
+                            {activePage === 'profile'
+                                ? 'Личный кабинет'
+                                : 'История заказов'}
+                        </h2>
                     </div>
 
                     <button
@@ -90,103 +96,169 @@ export default function ProfileModal({ onClose }) {
                 </div>
 
                 <div className="profile-modal__content">
-                    <div className="profile-user">
-                        <div className="profile-user__avatar">
-                            {user.firstName[0]}{user.lastName[0]}
-                        </div>
 
-                        <div className="profile-user__info">
-                            <h3>{user.firstName} {user.lastName}</h3>
-                            <p>{user.email}</p>
-                            <span>Постоянный клиент</span>
-                        </div>
-                    </div>
+                    {activePage === 'profile' && (
+                        <>
+                            <div className="profile-user">
+                                <div className="profile-user__avatar">
+                                    {user.firstName[0]}{user.lastName[0]}
+                                </div>
 
-                    <div className="profile-stats">
-                        <div className="profile-stat">
-                            <span>Бонусный баланс</span>
-                            <strong>{user.bonusBalance.toLocaleString('ru-RU')} ₽</strong>
-                        </div>
-
-                        <div className="profile-stat">
-                            <span>Всего заказов</span>
-                            <strong>{orders.length}</strong>
-                        </div>
-                    </div>
-
-                    <div className="profile-section">
-                        <h3>Личные данные</h3>
-
-                        <div className="profile-details">
-                            <div>
-                                <span>Имя и фамилия</span>
-                                <strong>{user.firstName} {user.lastName}</strong>
+                                <div className="profile-user__info">
+                                    <h3>
+                                        {user.firstName} {user.lastName}
+                                    </h3>
+                                    <p>{user.email}</p>
+                                    <span>Постоянный клиент</span>
+                                </div>
                             </div>
 
-                            <div>
-                                <span>Электронная почта</span>
-                                <strong>{user.email}</strong>
+                            <div className="profile-stats">
+                                <div className="profile-stat">
+                                    <span>Бонусный баланс</span>
+                                    <strong>
+                                        {user.bonusBalance.toLocaleString('ru-RU')} ₽
+                                    </strong>
+                                </div>
+
+                                <div className="profile-stat">
+                                    <span>Всего заказов</span>
+                                    <strong>{orders.length}</strong>
+                                </div>
                             </div>
 
-                            <div>
-                                <span>Телефон</span>
-                                <strong>{user.phone}</strong>
-                            </div>
+                            <div className="profile-section">
+                                <h3>Личные данные</h3>
 
-                            <div>
-                                <span>Дата рождения</span>
-                                <strong>{user.birthDate}</strong>
-                            </div>
-
-                            <div>
-                                <span>Город</span>
-                                <strong>{user.city}</strong>
-                            </div>
-
-                            <div>
-                                <span>Дата регистрации</span>
-                                <strong>{user.registrationDate}</strong>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div className="profile-section">
-                        <h3>История заказов</h3>
-
-                        <div className="profile-orders">
-                            {orders.map((order) => (
-                                <div className="profile-order" key={order.id}>
-                                    <div className="profile-order__top">
-                                        <strong>Заказ #{order.id}</strong>
-                                        <span className={`profile-order__status profile-order__status--${order.statusClass}`}>
-                                            {order.status}
-                                        </span>
+                                <div className="profile-details">
+                                    <div>
+                                        <span>Имя и фамилия</span>
+                                        <strong>
+                                            {user.firstName} {user.lastName}
+                                        </strong>
                                     </div>
 
-                                    <p>{order.product}</p>
+                                    <div>
+                                        <span>Электронная почта</span>
+                                        <strong>{user.email}</strong>
+                                    </div>
 
-                                    <div className="profile-order__bottom">
-                                        <span>{order.date}</span>
-                                        <strong>{order.price}</strong>
+                                    <div>
+                                        <span>Телефон</span>
+                                        <strong>{user.phone}</strong>
+                                    </div>
+
+                                    <div>
+                                        <span>Дата рождения</span>
+                                        <strong>{user.birthDate}</strong>
+                                    </div>
+
+                                    <div>
+                                        <span>Город</span>
+                                        <strong>{user.city}</strong>
+                                    </div>
+
+                                    <div>
+                                        <span>Дата регистрации</span>
+                                        <strong>{user.registrationDate}</strong>
                                     </div>
                                 </div>
-                            ))}
-                        </div>
-                    </div>
+                            </div>
 
-                    <div className="profile-modal__footer">
-                        <span>Спасибо, что выбираете «Лён &amp; Дуб» ❤️</span>
-                        <button
-                            type="button"
-                            className="button button--primary"
-                            onClick={onClose}
-                        >
-                            Закрыть кабинет
-                        </button>
-                    </div>
+                            <button
+                                type="button"
+                                className="profile-history-button"
+                                onClick={() => setActivePage('orders')}
+                            >
+                                <span>
+                                    <strong>История заказов</strong>
+                                    <small>
+                                        Все ваши покупки и их статусы
+                                    </small>
+                                </span>
+
+                                <span className="profile-history-button__right">
+                                    {orders.length} заказов →
+                                </span>
+                            </button>
+
+                            <div className="profile-modal__footer">
+                                <span>
+                                    Спасибо, что выбираете «Лён &amp; Дуб» ❤️
+                                </span>
+
+                                <button
+                                    type="button"
+                                    className="button button--primary"
+                                    onClick={onClose}
+                                >
+                                    Закрыть кабинет
+                                </button>
+                            </div>
+                        </>
+                    )}
+
+                    {activePage === 'orders' && (
+                        <>
+                            <button
+                                type="button"
+                                className="profile-back-button"
+                                onClick={() => setActivePage('profile')}
+                            >
+                                ← Назад в профиль
+                            </button>
+
+                            <p className="profile-orders-description">
+                                Здесь собраны все ваши покупки в магазине
+                                «Лён &amp; Дуб».
+                            </p>
+
+                            <div className="profile-orders">
+                                {orders.map((order) => (
+                                    <div
+                                        className="profile-order"
+                                        key={order.id}
+                                    >
+                                        <div className="profile-order__top">
+                                            <strong>
+                                                Заказ #{order.id}
+                                            </strong>
+
+                                            <span
+                                                className={`profile-order__status profile-order__status--${order.statusClass}`}
+                                            >
+                                                {order.status}
+                                            </span>
+                                        </div>
+
+                                        <p>{order.product}</p>
+
+                                        <div className="profile-order__bottom">
+                                            <span>{order.date}</span>
+                                            <strong>{order.price}</strong>
+                                        </div>
+                                    </div>
+                                ))}
+                            </div>
+
+                            <div className="profile-modal__footer">
+                                <span>
+                                    Всего заказов: {orders.length}
+                                </span>
+
+                                <button
+                                    type="button"
+                                    className="button button--primary"
+                                    onClick={() => setActivePage('profile')}
+                                >
+                                    Вернуться в профиль
+                                </button>
+                            </div>
+                        </>
+                    )}
+
                 </div>
             </section>
         </div>
     );
 }
-
